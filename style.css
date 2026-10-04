@@ -781,6 +781,14 @@ body {
   animation: linkSlideIn 0.5s ease-out 1.2s forwards, teeter 3s ease-in-out 5.0s infinite;
 }
 
+.link-button:nth-child(10) {
+  animation: linkSlideIn 0.5s ease-out 1.3s forwards, teeter 3s ease-in-out 5.5s infinite;
+}
+
+.link-button:nth-child(11) {
+  animation: linkSlideIn 0.5s ease-out 1.4s forwards, teeter 3s ease-in-out 6.0s infinite;
+}
+
 @keyframes teeter {
 
   0%,
