@@ -5,8 +5,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>@rizddf | LinkTree</title>
+  <meta name="description" content="Kumpulan tautan proyek web, alat produktivitas, dan media sosial @rizddf.">
+  <meta name="theme-color" content="#FF5E7E">
+
+  <!-- Open Graph / Social Share -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="@rizddf | LinkTree">
+  <meta property="og:description" content="Kumpulan tautan proyek web, alat produktivitas, dan media sosial @rizddf.">
+  <meta property="og:image" content="photo-profile.jpg">
+
   <!-- Google Fonts - Poppins -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- Font Awesome 6 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -28,19 +39,8 @@
 </head>
 
 <body>
-  <!-- Preloader -->
-  <div class="loader-wrapper" id="loader">
-    <div class="loader-content">
-      <div class="loader-icon"><i class="fas fa-bolt"></i></div>
-      <div class="loader-bar">
-        <div class="loader-progress"></div>
-      </div>
-      <p class="loader-text">Loading...</p>
-    </div>
-  </div>
-
   <!-- Animated Background -->
-  <div class="background-container">
+  <div class="background-container" aria-hidden="true">
     <!-- Bubbles -->
     <div class="bubble"></div>
     <div class="bubble"></div>
@@ -90,24 +90,24 @@
   </div>
 
   <!-- Theme Toggle Button -->
-  <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-    <i class="fas fa-sun sun"></i>
-    <i class="fas fa-moon moon"></i>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ganti tema gelap atau terang">
+    <i class="fas fa-sun sun" aria-hidden="true"></i>
+    <i class="fas fa-moon moon" aria-hidden="true"></i>
   </button>
 
   <!-- Main Container -->
-  <div class="main-container">
+  <main class="main-container">
     <div class="card">
       <!-- Header Section -->
       <header class="header">
         <div class="avatar-container">
-          <div class="avatar-ring"></div>
+          <div class="avatar-ring" aria-hidden="true"></div>
           <div class="avatar">
-            <img src="photo-profile.jpg" alt="Profile Photo">
+            <img src="photo-profile.webp" alt="Foto profil @rizddf" width="120" height="120" decoding="async">
           </div>
         </div>
         <div class="name-wrapper">
-          <div class="electro-icon"><i class="fas fa-bolt"></i></div>
+          <div class="electro-icon" aria-hidden="true"><i class="fas fa-bolt"></i></div>
           <h1 class="name">@rizddf</h1>
         </div>
         <div class="tagline-container">
@@ -115,64 +115,104 @@
         </div>
       </header>
 
-      <nav class="links-container">
-        <a href="https://vlinktre-official.vercel.app/" class="link-button" target="_blank">
-          <i class="fas fa-paper-plane"></i>
-          <span>Vlinktre</span>
+      <nav class="links-container" aria-label="Daftar tautan">
+        <a href="https://vlinktre-official.vercel.app/" class="link-button" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-paper-plane" aria-hidden="true"></i>
+          <span class="link-text">
+            <span class="link-title">Vlinktre</span>
+            <span class="link-subtitle">Pembuat halaman tautan</span>
+          </span>
         </a>
-        <a href="https://phoboots.vercel.app/" class="link-button" target="_blank">
-          <i class="fas fa-camera-retro"></i>
-          <span>Phoboots</span>
+        <a href="https://phoboots.vercel.app/" class="link-button" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-camera-retro" aria-hidden="true"></i>
+          <span class="link-text">
+            <span class="link-title">Phoboots</span>
+            <span class="link-subtitle">Photobooth online bersama</span>
+          </span>
         </a>
-        <a href="https://vidvi-opal.vercel.app/" class="link-button" target="_blank">
-          <i class="fas fa-download"></i>
-          <span>Vidvi</span>
+        <a href="https://vidvi-opal.vercel.app/" class="link-button" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-download" aria-hidden="true"></i>
+          <span class="link-text">
+            <span class="link-title">Vidvi</span>
+            <span class="link-subtitle">Pengunduh video dan audio</span>
+          </span>
         </a>
-        <a href="https://gensv.vercel.app/" class="link-button" target="_blank">
-          <i class="fas fa-palette"></i>
-          <span>GenSV</span>
+        <a href="https://gensv.vercel.app/" class="link-button" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-palette" aria-hidden="true"></i>
+          <span class="link-text">
+            <span class="link-title">GenSV</span>
+            <span class="link-subtitle">Studio desain brief AI</span>
+          </span>
         </a>
-        <a href="https://list-v.vercel.app/" class="link-button" target="_blank">
-          <i class="fas fa-thumbtack"></i>
-          <span>List V</span>
+        <a href="https://list-v.vercel.app/" class="link-button" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-thumbtack" aria-hidden="true"></i>
+          <span class="link-text">
+            <span class="link-title">List V</span>
+            <span class="link-subtitle">Koleksi film dan donghua</span>
+          </span>
         </a>
-        <a href="https://save-linkss.vercel.app/" class="link-button" target="_blank">
-          <i class="fas fa-bookmark"></i>
-          <span>Save Links</span>
+        <a href="https://save-linkss.vercel.app/" class="link-button" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-bookmark" aria-hidden="true"></i>
+          <span class="link-text">
+            <span class="link-title">Save Links</span>
+            <span class="link-subtitle">Manajemen simpan tautan</span>
+          </span>
         </a>
-        <a href="https://greenetix-indonesia.vercel.app/" class="link-button" target="_blank">
-          <i class="fas fa-leaf"></i>
-          <span>Greenetix Indonesia</span>
+        <a href="https://greenetix-indonesia.vercel.app/" class="link-button" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-leaf" aria-hidden="true"></i>
+          <span class="link-text">
+            <span class="link-title">Greenetix Indonesia</span>
+            <span class="link-subtitle">Pengolahan limbah popok</span>
+          </span>
         </a>
-        <a href="https://tulis-digital.vercel.app/" class="link-button" target="_blank">
-          <i class="fas fa-pen-nib"></i>
-          <span>Tulis Digital</span>
+        <a href="https://tulis-digital.vercel.app/" class="link-button" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-pen-nib" aria-hidden="true"></i>
+          <span class="link-text">
+            <span class="link-title">Tulis Digital</span>
+            <span class="link-subtitle">Tulis izin presisi gambar</span>
+          </span>
         </a>
         <a href="https://drive.google.com/drive/folders/1UUwno_qw9J0g9iwb-Beaz78Iz1Xuih1t?usp=sharing"
-          class="link-button" target="_blank">
-          <i class="fab fa-instagram"></i>
-          <span>IG Unfollowers Finder</span>
+          class="link-button" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-instagram" aria-hidden="true"></i>
+          <span class="link-text">
+            <span class="link-title">IG Unfollowers Finder</span>
+            <span class="link-subtitle">Folder Google Drive</span>
+          </span>
         </a>
         <a href="https://drive.google.com/drive/folders/1MGe4ltNuysPGw6cw8km91d40VmWMCcvn?usp=sharing"
-          class="link-button" target="_blank">
-          <i class="fas fa-camera"></i>
-          <span>VCapture</span>
+          class="link-button" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-camera" aria-hidden="true"></i>
+          <span class="link-text">
+            <span class="link-title">VCapture</span>
+            <span class="link-subtitle">Folder Google Drive</span>
+          </span>
         </a>
-        <a href="https://vinteractive.vercel.app/" class="link-button" target="_blank">
-          <i class="fas fa-wand-magic-sparkles"></i>
-          <span>VInteractive</span>
+        <a href="https://vinteractive.vercel.app/" class="link-button" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
+          <span class="link-text">
+            <span class="link-title">VInteractive</span>
+            <span class="link-subtitle">Pemilih latar interaktif</span>
+          </span>
+        </a>
+        <a href="https://tobatlah.vercel.app/" class="link-button" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-mosque" aria-hidden="true"></i>
+          <span class="link-text">
+            <span class="link-title">Tobatlah</span>
+            <span class="link-subtitle">Pendamping ibadah offline</span>
+          </span>
         </a>
       </nav>
 
       <!-- Social Icons Section -->
       <div class="social-container">
-
-        <a href="https://instagram.com/rizddf" class="social-icon instagram" aria-label="instagram">
-          <i class="fab fa-instagram"></i>
+        <a href="https://instagram.com/rizddf" class="social-icon instagram" aria-label="Instagram @rizddf"
+          target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-instagram" aria-hidden="true"></i>
         </a>
         <a href="https://mail.google.com/mail/?view=cm&fs=1&to=alfarizd027@gmail.com" class="social-icon email"
-          aria-label="email" target="_blank">
-          <i class="fas fa-envelope"></i>
+          aria-label="Kirim email ke alfarizd027@gmail.com" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-envelope" aria-hidden="true"></i>
         </a>
       </div>
 
@@ -181,10 +221,9 @@
         <p>&copy; @rizddf</p>
       </footer>
     </div>
-  </div>
+  </main>
 
   <script src="script.js"></script>
-
 </body>
 
 </html>

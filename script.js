@@ -1,18 +1,5 @@
-/* Preloader Logic */
-window.addEventListener('load', () => {
-  const loader = document.getElementById('loader');
-  if (loader) {
-    loader.classList.add('fade-out');
-    // Optional: Remove from DOM after transition
-    setTimeout(() => {
-      loader.style.display = 'none';
-    }, 600);
-  }
-});
-
 /* Theme Management */
 const themeToggle = document.getElementById('themeToggle');
-let isTransitioning = false;
 
 const updateTheme = (isDark) => {
   if (isDark) {
@@ -24,65 +11,10 @@ const updateTheme = (isDark) => {
   }
 };
 
-const toggleTheme = (event) => {
-  if (isTransitioning) return;
-  
+themeToggle.addEventListener('click', () => {
   const isDark = !document.documentElement.classList.contains('dark');
-
-  // Fallback for browsers not supporting View Transitions API
-  if (!document.startViewTransition) {
-    updateTheme(isDark);
-    return;
-  }
-
-  isTransitioning = true;
-  document.documentElement.classList.add('no-transitions');
-
-  // Get the click position, or default to the center of the button
-  const rect = themeToggle.getBoundingClientRect();
-  const x = event.clientX ?? (rect.left + rect.width / 2);
-  const y = event.clientY ?? (rect.top + rect.height / 2);
-
-  const endRadius = Math.hypot(
-    Math.max(x, window.innerWidth - x),
-    Math.max(y, window.innerHeight - y)
-  );
-
-  const transition = document.startViewTransition(() => {
-    updateTheme(isDark);
-  });
-
-  transition.ready.then(() => {
-    const clipPath = [
-      `circle(0px at ${x}px ${y}px)`,
-      `circle(${endRadius}px at ${x}px ${y}px)`,
-    ];
-    
-    const animation = document.documentElement.animate(
-      {
-        clipPath: isDark ? clipPath : [...clipPath].reverse(),
-      },
-      {
-        duration: 400, // Faster for better feel
-        easing: 'ease-out',
-        pseudoElement: isDark
-          ? '::view-transition-new(root)'
-          : '::view-transition-old(root)',
-      }
-    );
-
-    animation.onfinish = () => {
-      document.documentElement.classList.remove('no-transitions');
-    };
-  });
-
-  transition.finished.finally(() => {
-    isTransitioning = false;
-    document.documentElement.classList.remove('no-transitions');
-  });
-};
-
-themeToggle.addEventListener('click', toggleTheme);
+  updateTheme(isDark);
+});
 
 /* Intersection Observer for Scroll Animations */
 const observerOptions = {
